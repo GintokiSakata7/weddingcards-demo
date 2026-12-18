@@ -2,20 +2,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import {
-  ArrowDown,
-  ArrowRight,
-  ChevronRight,
-  RotateCcw,
-  Sparkles,
-} from 'lucide-react';
+import { ArrowDown, ArrowRight, ChevronRight, RotateCcw, Sparkles } from 'lucide-react';
 import { HERO_CONTENT } from '../../config/brand';
 
 gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Hero Stage Progression:
- * 0 -> Sacred Leaf Cover ("शुभ विवाह निमंत्रण" with Betel/Peepal Leaf & Wax Seal)
+ * 0 -> Closed Sacred Betel-Leaf Patrika ("॥ श्री गणेशाय नमः ॥ · शुभ विवाह")
  * 1 -> Leaf 1 Unfolds -> Lord Ganesha Darshan ("॥ श्री गणेशाय नमः ॥")
  * 2 -> Full 3-Leaf Patrika Spread -> Lord Ganesha + Hindi Couple Names ("अनन्या एवं अर्जुन") + Ceremonies
  */
@@ -27,7 +21,7 @@ export const SignatureHero: React.FC = () => {
   const mobileDeckRef = useRef<HTMLDivElement>(null);
 
   const [stage, setStage] = useState<HeroStage>(0);
-  const [tilt, setTilt] = useState<{ rx: number; ry: number }>({ rx: 6, ry: -8 });
+  const [tilt, setTilt] = useState<{ rx: number; ry: number }>({ rx: 5, ry: -6 });
 
   useEffect(() => {
     const el = heroRef.current;
@@ -71,11 +65,11 @@ export const SignatureHero: React.FC = () => {
           '-=0.55'
         );
 
-      // Desktop scroll-linked 3D elevation & parallax
+      // Desktop scroll-linked 3D elevation & subtle parallax
       if (desktopPatrikaRef.current) {
         gsap.to(desktopPatrikaRef.current, {
           y: -34,
-          rotateX: 12,
+          rotateX: 10,
           ease: 'none',
           scrollTrigger: {
             trigger: el,
@@ -89,7 +83,7 @@ export const SignatureHero: React.FC = () => {
       // Mobile scroll-linked depth float
       if (mobileDeckRef.current) {
         gsap.to(mobileDeckRef.current, {
-          y: -18,
+          y: -16,
           ease: 'none',
           scrollTrigger: {
             trigger: el,
@@ -101,9 +95,9 @@ export const SignatureHero: React.FC = () => {
       }
     }, el);
 
-    // Choreographed auto-unfold: Leaf -> Lord Ganesha -> Full Couple Names Spread
-    const t1 = window.setTimeout(() => setStage(1), 950);
-    const t2 = window.setTimeout(() => setStage(2), 1850);
+    // Choreographed entrance unfold: Sacred Leaf -> Lord Ganesha -> Full Couple Spread
+    const t1 = window.setTimeout(() => setStage(1), 900);
+    const t2 = window.setTimeout(() => setStage(2), 1750);
 
     return () => {
       window.clearTimeout(t1);
@@ -117,14 +111,18 @@ export const SignatureHero: React.FC = () => {
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
     setTilt({
-      rx: Math.max(-12, Math.min(14, 6 - ny * 14)),
-      ry: Math.max(-18, Math.min(18, nx * 20)),
+      rx: Math.max(-10, Math.min(12, 5 - ny * 12)),
+      ry: Math.max(-14, Math.min(14, nx * 16)),
     });
   };
 
-  const resetDesktopTilt = () => setTilt({ rx: 6, ry: -6 });
+  const resetDesktopTilt = () => setTilt({ rx: 5, ry: -6 });
 
-  const cycleStage = () => {
+  const toggleDesktopOpenClose = () => {
+    setStage((prev) => (prev === 2 ? 0 : 2));
+  };
+
+  const cycleMobileStage = () => {
     setStage((prev) => ((prev + 1) % 3) as HeroStage);
   };
 
@@ -190,6 +188,10 @@ export const SignatureHero: React.FC = () => {
 
         {/* ============================================================ */}
         {/* DESKTOP HERO 3D: TRI-LEAF HINGED HINDI PATRIKA (lg and up)   */}
+        {/* Strictly separated Z-planes so opening & closing never clip: */}
+        {/* Leaf 1 (left-hinged, +Z=14px, rotates forward to -146deg)    */}
+        {/* Center Leaf 2 (opaque base at Z=0px)                         */}
+        {/* Leaf 3 (right-hinged, -Z=-10px, rotates backward to -148deg) */}
         {/* ============================================================ */}
         <div
           className="hero-patrika-entrance order-1 hidden lg:order-2 lg:col-span-7 lg:flex lg:flex-col lg:items-center"
@@ -198,35 +200,42 @@ export const SignatureHero: React.FC = () => {
         >
           <div
             ref={desktopPatrikaRef}
-            className="perspective-1600 relative flex h-[470px] w-full items-center justify-center"
+            className="perspective-1600 relative flex h-[480px] w-full items-center justify-center"
           >
-            {/* 3D Patrika Assembly */}
+            {/* 3D Patrika Assembly (click anywhere on card to open / close) */}
             <div
-              className="preserve-3d relative h-[356px] w-[252px] transition-transform duration-500 ease-out"
+              onClick={toggleDesktopOpenClose}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  toggleDesktopOpenClose();
+                }
+              }}
+              aria-label={stage === 2 ? 'Close 3D Hindi wedding card' : 'Open 3D Hindi wedding card'}
+              className="preserve-3d relative h-[364px] w-[256px] cursor-pointer transition-transform duration-700 ease-out"
               style={{
-                transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateX(${stage === 2 ? 0 : stage === 1 ? 36 : 0}px)`,
+                transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateX(${stage === 1 ? 42 : 0}px)`,
               }}
             >
               {/* Soft Cast Shadow */}
               <div
-                className="pointer-events-none absolute -bottom-10 -inset-x-16 h-12 rounded-full bg-[#24201B]/25 blur-2xl"
-                style={{ transform: 'rotateX(90deg) translateZ(-24px)' }}
+                className="pointer-events-none absolute -bottom-12 -inset-x-16 h-12 rounded-full bg-[#24201B]/25 blur-2xl"
+                style={{ transform: 'rotateX(90deg) translateZ(-28px)' }}
               />
 
-              {/* CENTER LEAF (LEAF 2): LORD GANESHA DARSHAN & COUPLE NAMES */}
+              {/* CENTER LEAF (LEAF 2): LORD GANESHA DARSHAN & COUPLE NAMES (Z = 0px) */}
               <div
-                onClick={cycleStage}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    cycleStage();
-                  }
-                }}
-                aria-label="Interact with 3D Hindi wedding invitation"
-                className="preserve-3d relative z-20 flex h-full w-full cursor-pointer flex-col items-center justify-between overflow-hidden rounded-[2px] border border-[#D6B77B]/70 bg-[#FAF5EB] p-5 text-center shadow-2xl"
+                className="preserve-3d relative flex h-full w-full flex-col items-center justify-between overflow-hidden rounded-[2px] border border-[#D6B77B]/75 bg-[#FAF5EB] p-5 text-center shadow-2xl"
+                style={{ transform: 'translateZ(0px)' }}
               >
+                {/* Solid Opaque Back Face so Leaf 3 stays cleanly hidden behind when closed */}
+                <div
+                  className="backface-hidden absolute inset-0 bg-[#3D1216]"
+                  style={{ transform: 'rotateY(180deg) translateZ(1px)' }}
+                />
+
                 {/* Inner Gold Hairline Frame */}
                 <div className="pointer-events-none absolute inset-2.5 border border-[#B8924C]/50" />
                 <div className="pointer-events-none absolute inset-3.5 border border-[#8E2222]/25" />
@@ -266,18 +275,19 @@ export const SignatureHero: React.FC = () => {
                 </div>
               </div>
 
-              {/* LEFT HINGED LEAF (LEAF 1): SACRED BETEL / PEEPAL LEAF COVER */}
+              {/* LEFT HINGED LEAF (LEAF 1): SACRED BETEL / PEEPAL LEAF COVER (Z = +12px) */}
               <div
-                className="preserve-3d pointer-events-none absolute inset-0 z-30 origin-left transition-transform duration-1000 ease-out"
+                className="preserve-3d pointer-events-none absolute inset-0 origin-left transition-transform duration-900 ease-out"
                 style={{
                   transform:
                     stage >= 1
-                      ? 'translateZ(6px) rotateY(-150deg)'
-                      : 'translateZ(6px) rotateY(0deg)',
+                      ? 'translateZ(12px) rotateY(-148deg)'
+                      : 'translateZ(12px) rotateY(0deg)',
+                  transitionDelay: stage >= 1 ? '0ms' : '120ms',
                 }}
               >
                 {/* Front Face of Leaf 1 (Visible when Closed) */}
-                <div className="backface-hidden relative flex h-full w-full flex-col items-center justify-between overflow-hidden rounded-[2px] border border-[#D6B77B]/70 bg-gradient-to-br from-[#5A1E24] via-[#4A171C] to-[#320D11] p-6 text-center text-[#FAF7F2] shadow-2xl">
+                <div className="backface-hidden relative flex h-full w-full flex-col items-center justify-between overflow-hidden rounded-[2px] border border-[#D6B77B]/75 bg-gradient-to-br from-[#5A1E24] via-[#4A171C] to-[#320D11] p-6 text-center text-[#FAF7F2] shadow-2xl">
                   {/* Foil Gleam Sweep */}
                   <div className="pointer-events-none absolute inset-0 overflow-hidden">
                     <div className="animate-foil-sheen absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
@@ -333,7 +343,7 @@ export const SignatureHero: React.FC = () => {
 
                 {/* Inner Face of Leaf 1 (Visible when Swung Open Left) */}
                 <div
-                  className="backface-hidden absolute inset-0 flex flex-col items-center justify-between border border-[#B8924C]/45 bg-[#F4EAD8] p-6 text-center text-[#3D1216]"
+                  className="backface-hidden absolute inset-0 flex flex-col items-center justify-between border border-[#B8924C]/55 bg-[#F4EAD8] p-6 text-center text-[#3D1216] shadow-xl"
                   style={{ transform: 'rotateY(180deg)' }}
                 >
                   <span className="text-[9px] font-semibold tracking-[0.2em] text-[#8B6832] uppercase">
@@ -360,23 +370,25 @@ export const SignatureHero: React.FC = () => {
                 </div>
               </div>
 
-              {/* RIGHT HINGED LEAF (LEAF 3): CEREMONY SCHEDULE IN HINDI & ENGLISH */}
+              {/* RIGHT HINGED LEAF (LEAF 3): CEREMONY SCHEDULE (Z = -10px, rotates backward -148deg so it NEVER intersects Center or Leaf 1!) */}
               <div
-                className="preserve-3d pointer-events-none absolute inset-0 z-10 origin-right transition-transform duration-1000 ease-out"
+                className="preserve-3d pointer-events-none absolute inset-0 origin-right transition-all duration-900 ease-out"
                 style={{
                   transform:
                     stage >= 2
-                      ? 'translateZ(2px) rotateY(148deg)'
-                      : 'translateZ(2px) rotateY(0deg)',
+                      ? 'translateZ(-10px) rotateY(-148deg)'
+                      : 'translateZ(-10px) rotateY(0deg)',
+                  opacity: stage === 0 ? 0 : 1,
+                  transitionDelay: stage >= 2 ? '120ms' : '0ms',
                 }}
               >
-                {/* Back of Right Wing when folded behind */}
+                {/* Face facing away when closed behind center card */}
                 <div className="backface-hidden h-full w-full rounded-[2px] border border-[#D6B77B]/40 bg-[#4A171C]" />
 
-                {/* Inner Face of Leaf 3 (Visible when Unfolded Right) */}
+                {/* Ceremony Face (rotates into view facing +Z when swung open to -148deg) */}
                 <div
-                  className="backface-hidden absolute inset-0 flex flex-col justify-between border border-[#B8924C]/50 bg-[#FAF5EB] p-5 text-left text-[#24201B] shadow-2xl"
-                  style={{ transform: 'rotateY(-180deg)' }}
+                  className="backface-hidden absolute inset-0 flex flex-col justify-between border border-[#B8924C]/55 bg-[#FAF5EB] p-5 text-left text-[#24201B] shadow-2xl"
+                  style={{ transform: 'rotateY(180deg)' }}
                 >
                   <div className="border-b border-[#B8924C]/40 pb-2 text-center">
                     <p className="text-[9.5px] font-semibold tracking-[0.18em] text-[#8E2222]">
@@ -409,46 +421,27 @@ export const SignatureHero: React.FC = () => {
               </div>
             </div>
           </div>
-
-          {/* Desktop Stage Selector Bar */}
-          <div className="mt-2 flex items-center gap-2 rounded-full border border-[#B8924C]/40 bg-[#FAF7F2]/95 p-1.5 shadow-sm backdrop-blur-sm">
-            {[
-              { id: 0 as HeroStage, label: '1. Sacred Leaf' },
-              { id: 1 as HeroStage, label: '2. Shri Ganesh' },
-              { id: 2 as HeroStage, label: '3. Full 3-Leaf Spread' },
-            ].map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setStage(item.id)}
-                className={`rounded-full px-3.5 py-1.5 text-[10px] font-medium tracking-[0.14em] uppercase transition ${
-                  stage === item.id
-                    ? 'bg-[#24201B] text-[#FAF7F2]'
-                    : 'text-[#6B6258] hover:text-[#24201B]'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
         </div>
 
         {/* ============================================================ */}
-        {/* MOBILE HERO 3D: VERTICAL CASCADING LEAF FLIP DECK (< lg)     */}
+        {/* MOBILE HERO 3D: VERTICAL TOP-HINGE CASCADING DECK (< lg)     */}
+        {/* Distinct Z-planes (Z=+16px, +8px, 0px) & same-direction lift */}
+        {/* so opening and closing never collide or overlap.             */}
         {/* ============================================================ */}
         <div
           ref={mobileDeckRef}
           className="hero-patrika-entrance order-1 flex flex-col items-center pt-4 lg:hidden"
         >
           <div className="perspective-1600 relative h-[350px] w-full max-w-[300px] sm:h-[380px] sm:max-w-[330px]">
-            {/* Base Card (Stage 2: Couple Names & Ceremonies) */}
+            {/* Base Leaf (Stage 2: Couple Names & Ceremonies · Z = 0px) */}
             <div
-              className="preserve-3d absolute inset-0 flex flex-col justify-between rounded-[3px] border border-[#D6B77B]/75 bg-[#FAF5EB] p-5 text-center shadow-2xl transition-all duration-700"
+              onClick={cycleMobileStage}
+              className="preserve-3d absolute inset-0 flex cursor-pointer flex-col justify-between rounded-[3px] border border-[#D6B77B]/75 bg-[#FAF5EB] p-5 text-center shadow-2xl transition-all duration-600"
               style={{
                 transform:
                   stage === 2
-                    ? 'translateY(0px) scale(1) rotateX(0deg)'
-                    : 'translateY(10px) scale(0.95) rotateX(4deg)',
+                    ? 'translateZ(0px) translateY(0px) scale(1)'
+                    : 'translateZ(0px) translateY(8px) scale(0.96)',
               }}
             >
               <div className="pointer-events-none absolute inset-2.5 border border-[#B8924C]/45" />
@@ -492,17 +485,18 @@ export const SignatureHero: React.FC = () => {
               </div>
             </div>
 
-            {/* Middle Flippable Leaf (Stage 1: Lord Ganesha Darshan) */}
+            {/* Middle Flippable Leaf (Stage 1: Lord Ganesha Darshan · Z = +8px) */}
             <div
-              onClick={cycleStage}
-              className="preserve-3d absolute inset-0 origin-top cursor-pointer rounded-[3px] border border-[#D6B77B]/70 bg-[#4A171C] p-5 text-center text-[#FAF7F2] shadow-2xl transition-all duration-700 ease-out"
+              onClick={cycleMobileStage}
+              className="preserve-3d backface-hidden absolute inset-0 origin-top cursor-pointer rounded-[3px] border border-[#D6B77B]/70 bg-[#4A171C] p-5 text-center text-[#FAF7F2] shadow-2xl transition-all duration-600 ease-out"
               style={{
                 transform:
                   stage >= 2
-                    ? 'translateY(-18px) rotateX(108deg) scale(0.92)'
-                    : 'translateY(0px) rotateX(0deg) scale(1)',
+                    ? 'translateZ(8px) rotateX(95deg)'
+                    : 'translateZ(8px) rotateX(0deg)',
                 opacity: stage >= 2 ? 0 : 1,
-                pointerEvents: stage >= 2 ? 'none' : 'auto',
+                pointerEvents: stage === 1 ? 'auto' : 'none',
+                transitionDelay: stage >= 2 ? '0ms' : '90ms',
               }}
             >
               <div className="flex h-full flex-col items-center justify-between border border-[#D6B77B]/40 p-4">
@@ -527,17 +521,18 @@ export const SignatureHero: React.FC = () => {
               </div>
             </div>
 
-            {/* Top Flippable Leaf (Stage 0: Sacred Betel Leaf Cover) */}
+            {/* Top Flippable Leaf (Stage 0: Sacred Betel Leaf Cover · Z = +16px) */}
             <div
               onClick={() => setStage(1)}
-              className="preserve-3d absolute inset-0 origin-bottom cursor-pointer rounded-[3px] border border-[#D6B77B]/75 bg-gradient-to-br from-[#5A1E24] to-[#2F0D10] p-5 text-center text-[#FAF7F2] shadow-2xl transition-all duration-700 ease-out"
+              className="preserve-3d backface-hidden absolute inset-0 origin-top cursor-pointer rounded-[3px] border border-[#D6B77B]/75 bg-gradient-to-br from-[#5A1E24] to-[#2F0D10] p-5 text-center text-[#FAF7F2] shadow-2xl transition-all duration-600 ease-out"
               style={{
                 transform:
                   stage >= 1
-                    ? 'translateY(20px) rotateX(-108deg) scale(0.92)'
-                    : 'translateY(0px) rotateX(0deg) scale(1)',
+                    ? 'translateZ(16px) rotateX(95deg)'
+                    : 'translateZ(16px) rotateX(0deg)',
                 opacity: stage >= 1 ? 0 : 1,
-                pointerEvents: stage >= 1 ? 'none' : 'auto',
+                pointerEvents: stage === 0 ? 'auto' : 'none',
+                transitionDelay: stage >= 1 ? '0ms' : '180ms',
               }}
             >
               <div className="flex h-full flex-col items-center justify-between border border-[#D6B77B]/45 p-4">
@@ -577,7 +572,7 @@ export const SignatureHero: React.FC = () => {
             </button>
             <button
               type="button"
-              onClick={cycleStage}
+              onClick={cycleMobileStage}
               className="inline-flex items-center gap-1.5 rounded-full border border-[#B8924C]/45 bg-[#FAF7F2] px-4 py-1.5 text-[10px] font-semibold tracking-[0.15em] text-[#24201B] uppercase shadow-xs"
             >
               {stage === 0
@@ -603,7 +598,7 @@ export const SignatureHero: React.FC = () => {
           Scroll to Enter the Atelier
         </a>
         <span className="hidden text-[10px] tracking-[0.2em] text-[#6B6258] uppercase sm:inline">
-          12 Cultural Worlds · {23} Curated Editions
+          12 Cultural Worlds · 23 Curated Editions
         </span>
       </div>
     </section>
