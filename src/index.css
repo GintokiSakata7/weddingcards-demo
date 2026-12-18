@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", "DM Serif Display", Georgia, serif;
+  --font-display: "DM Serif Display", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+
+  --color-ivory: #FAF7F2;
+  --color-ivory-warm: #F2ECE1;
+  --color-linen: #E8DFD1;
+  --color-champagne: #B8924C;
+  --color-gold-soft: #D6B77B;
+  --color-gold-pale: #EFE3C8;
+  --color-antique: #8B6832;
+  --color-burgundy: #5A1E24;
+  --color-burgundy-deep: #3D1216;
+  --color-forest: #1C352B;
+  --color-forest-deep: #12231C;
+  --color-blush: #F3E5E2;
+  --color-rose-muted: #B88782;
+  --color-espresso: #33251D;
+  --color-charcoal: #24201B;
+  --color-taupe: #6B6258;
+  --color-hairline: #E4DACB;
+}
+
+:root {
+  color-scheme: light;
+  --bg-ivory: #FAF7F2;
+  --bg-ivory-warm: #F2ECE1;
+  --bg-linen: #E8DFD1;
+  --gold-champagne: #B8924C;
+  --gold-soft: #D6B77B;
+  --gold-pale: #EFE3C8;
+  --gold-antique: #8B6832;
+  --burgundy: #5A1E24;
+  --forest: #1C352B;
+  --blush: #F3E5E2;
+  --rose-muted: #B88782;
+  --ink-primary: #24201B;
+  --ink-secondary: #6B6258;
+  --border-subtle: #E4DACB;
+}
+
+/* Native smooth-scroll omitted intentionally so Lenis controls scroll without conflict.
+   Use overflow-x: clip (not hidden) so position: sticky works cleanly across all sections. */
+html {
+  background-color: #FAF7F2;
+  color: #24201B;
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: #FAF7F2;
+  color: #24201B;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-display-serif {
+  font-family: "DM Serif Display", Georgia, serif;
+}
+
+/* Cotton Paper Grain & Foil Treatments */
+.paper-grain {
+  background-image: radial-gradient(rgba(36, 32, 27, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(184, 146, 76, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+.text-foil-gold {
+  background: linear-gradient(125deg, #8B6832 0%, #B8924C 32%, #EFE3C8 52%, #B8924C 74%, #8B6832 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-foil-gold-light {
+  background: linear-gradient(125deg, #C7A25D 0%, #F5E8CA 48%, #D6B77B 75%, #9B7439 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-foil-gold {
+  background: linear-gradient(125deg, #8B6832 0%, #B8924C 45%, #D6B77B 75%, #B8924C 100%);
+}
+
+.hairline-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #B8924C 30%, #EFE3C8 50%, #B8924C 70%, transparent 100%);
+}
+
+/* 3D Card Presentation Helpers */
+.perspective-1600 {
+  perspective: 1600px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D6B77B;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8B6832;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes foil-sheen {
+  0% {
+    transform: translateX(-140%) rotate(22deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.45;
+  }
+  70% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(240%) rotate(22deg);
+    opacity: 0;
+  }
+}
+
+.animate-foil-sheen {
+  animation: foil-sheen 7.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-foil-sheen {
+    animation: none;
+  }
+}
