@@ -54,23 +54,23 @@ export const Navbar: React.FC = () => {
             : 'bg-gradient-to-b from-[#FAF7F2]/92 via-[#FAF7F2]/75 to-transparent backdrop-blur-[2px]'
         }`}
       >
-        <div className="mx-auto flex h-20 max-w-[1400px] items-center justify-between px-4 sm:px-6 lg:px-10">
+        <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-2 px-3 sm:h-20 sm:px-6 lg:px-10">
           {/* Mobile Menu Trigger + Minimal Studio Wordmark */}
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E4DACB] bg-[#FAF7F2] text-[#24201B] lg:hidden"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E4DACB] bg-[#FAF7F2] text-[#24201B] sm:h-10 sm:w-10 lg:hidden"
             >
               <Menu className="h-4 w-4" />
             </button>
 
-            <Link to="/" className="group flex flex-col">
-              <span className="font-editorial text-xl font-medium tracking-[0.22em] text-[#24201B] sm:text-2xl">
+            <Link to="/" className="group flex shrink-0 flex-col whitespace-nowrap">
+              <span className="font-editorial text-[15px] font-medium tracking-[0.12em] text-[#24201B] sm:text-2xl sm:tracking-[0.22em]">
                 {BRAND_CONFIG.logoText}
               </span>
-              <span className="text-[8.5px] tracking-[0.28em] text-[#8B6832] uppercase">
+              <span className="hidden text-[8.5px] tracking-[0.26em] text-[#8B6832] uppercase sm:block">
                 Atelier de Papeterie
               </span>
             </Link>
@@ -79,11 +79,11 @@ export const Navbar: React.FC = () => {
           {/* Primary Desktop Navigation */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-6 text-[11px] font-medium tracking-[0.14em] text-[#24201B] uppercase xl:gap-7 lg:flex"
+            className="hidden items-center gap-4 whitespace-nowrap text-[10.5px] font-medium tracking-[0.12em] text-[#24201B] uppercase lg:flex xl:gap-6 xl:text-[11px] xl:tracking-[0.14em]"
           >
             <Link
               to="/"
-              className={`transition hover:text-[#8B6832] ${
+              className={`whitespace-nowrap transition hover:text-[#8B6832] ${
                 pathname === '/' ? 'text-[#8B6832]' : ''
               }`}
             >
@@ -100,7 +100,7 @@ export const Navbar: React.FC = () => {
                 type="button"
                 onClick={() => setCollectionsOpen((v) => !v)}
                 aria-expanded={collectionsOpen}
-                className={`inline-flex items-center gap-1 uppercase transition hover:text-[#8B6832] ${
+                className={`inline-flex items-center gap-1 whitespace-nowrap uppercase transition hover:text-[#8B6832] ${
                   pathname.startsWith('/collections') ? 'text-[#8B6832]' : ''
                 }`}
               >
@@ -111,7 +111,7 @@ export const Navbar: React.FC = () => {
               </button>
 
               {collectionsOpen && (
-                <div className="absolute top-full left-1/2 z-50 w-[640px] -translate-x-1/2 pt-4">
+                <div className="absolute top-full left-1/2 z-50 w-[640px] -translate-x-1/2 pt-4 whitespace-normal">
                   <div className="rounded-sm border border-[#E4DACB] bg-[#FAF7F2] p-6 shadow-2xl">
                     <div className="mb-4 flex items-center justify-between border-b border-[#E4DACB] pb-3">
                       <span className="text-[10px] font-semibold tracking-[0.2em] text-[#8B6832] uppercase">
@@ -155,36 +155,36 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={() => handleAnchor('#gallery-3d')}
-              className="uppercase transition hover:text-[#8B6832]"
+              className="whitespace-nowrap uppercase transition hover:text-[#8B6832]"
             >
-              3D Experiences
+              3D Gallery
             </button>
 
             <Link
               to="/collections?availability=Printed"
-              className="transition hover:text-[#8B6832]"
+              className="whitespace-nowrap transition hover:text-[#8B6832]"
             >
-              Printed Invitations
+              Printed
             </Link>
 
             <Link
               to="/collections?availability=Digital"
-              className="transition hover:text-[#8B6832]"
+              className="whitespace-nowrap transition hover:text-[#8B6832]"
             >
-              Digital Invitations
+              Digital
             </Link>
 
             <button
               type="button"
               onClick={() => handleAnchor('#craftsmanship')}
-              className="uppercase transition hover:text-[#8B6832]"
+              className="whitespace-nowrap uppercase transition hover:text-[#8B6832]"
             >
               Our Craft
             </button>
 
             <Link
               to="/lookbook"
-              className={`transition hover:text-[#8B6832] ${
+              className={`whitespace-nowrap transition hover:text-[#8B6832] ${
                 pathname === '/lookbook' ? 'text-[#8B6832]' : ''
               }`}
             >
@@ -194,28 +194,28 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={() => handleAnchor('#footer-contact')}
-              className="uppercase transition hover:text-[#8B6832]"
+              className="whitespace-nowrap uppercase transition hover:text-[#8B6832]"
             >
               Contact
             </button>
           </nav>
 
           {/* Right Utility Actions */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 pl-1 sm:gap-2.5 lg:pl-4">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search invitation designs"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E4DACB] bg-[#FAF7F2] text-[#24201B] transition hover:border-[#B8924C]"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E4DACB] bg-[#FAF7F2] text-[#24201B] transition hover:border-[#B8924C] sm:h-9 sm:w-9"
             >
-              <Search className="h-4 w-4" />
+              <Search className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </button>
 
             <button
               type="button"
               onClick={() => setSavedDrawerOpen(true)}
               aria-label="View saved designs"
-              className="relative flex h-9 items-center gap-1.5 rounded-full border border-[#E4DACB] bg-[#FAF7F2] px-3 text-[10.5px] font-medium tracking-[0.14em] text-[#24201B] uppercase transition hover:border-[#B8924C]"
+              className="relative flex h-8 items-center gap-1.5 rounded-full border border-[#E4DACB] bg-[#FAF7F2] px-2.5 text-[10.5px] font-medium tracking-[0.14em] text-[#24201B] uppercase transition hover:border-[#B8924C] sm:h-9 sm:px-3"
             >
               <Heart className="h-3.5 w-3.5 text-[#5A1E24]" />
               <span className="hidden sm:inline">Saved</span>
@@ -228,9 +228,9 @@ export const Navbar: React.FC = () => {
 
             <Link
               to="/enquire"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#24201B] px-4 py-2 text-[10.5px] font-medium tracking-[0.15em] text-[#FAF7F2] uppercase transition hover:bg-[#5A1E24]"
+              className="inline-flex h-8 items-center gap-1 rounded-full bg-[#24201B] px-3 text-[9.5px] font-medium tracking-[0.12em] text-[#FAF7F2] uppercase transition hover:bg-[#5A1E24] sm:h-9 sm:gap-1.5 sm:px-4 sm:text-[10.5px] sm:tracking-[0.15em]"
             >
-              <MessageCircle className="h-3.5 w-3.5 text-[#D6B77B]" />
+              <MessageCircle className="h-3 w-3 text-[#D6B77B] sm:h-3.5 sm:w-3.5" />
               <span>Enquire</span>
             </Link>
           </div>

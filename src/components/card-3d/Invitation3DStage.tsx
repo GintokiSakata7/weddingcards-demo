@@ -126,10 +126,40 @@ export const Invitation3DStage: React.FC<Invitation3DStageProps> = ({
     setActiveInsertIdx((prev) => (prev + dir + max) % max);
   };
 
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 540 : false
+  );
+
+  useEffect(() => {
+    const onResize = () => setIsMobileViewport(window.innerWidth < 540);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
   const isLandscape = presentation3D === 'landscape';
-  const cardWidth = compact ? (isLandscape ? 270 : 210) : isLandscape ? 330 : 244;
-  const cardHeight = compact ? (isLandscape ? 190 : 292) : isLandscape ? 232 : 340;
-  const stageHeightClass = compact ? 'h-[380px] sm:h-[420px]' : 'h-[450px] sm:h-[520px]';
+  const cardWidth = isMobileViewport
+    ? isLandscape
+      ? 220
+      : 168
+    : compact
+      ? isLandscape
+        ? 245
+        : 186
+      : isLandscape
+        ? 310
+        : 226;
+  const cardHeight = isMobileViewport
+    ? isLandscape
+      ? 156
+      : 238
+    : compact
+      ? isLandscape
+        ? 174
+        : 262
+      : isLandscape
+        ? 220
+        : 318;
+  const stageHeightClass = compact ? 'h-[410px] sm:h-[440px]' : 'h-[480px] sm:h-[540px]';
 
   // Light sheen shift driven by yaw
   const sheenOffset = Math.max(-50, Math.min(50, rotY * 0.4));
@@ -168,7 +198,7 @@ export const Invitation3DStage: React.FC<Invitation3DStageProps> = ({
         </div>
 
         {/* 3D Perspective Viewport */}
-        <div className="perspective-1600 flex h-full w-full items-center justify-center">
+        <div className="perspective-1600 flex h-full w-full items-center justify-center pb-12 sm:pb-10">
           <div
             className="preserve-3d relative transition-transform duration-300 ease-out"
             style={{
@@ -351,11 +381,11 @@ export const Invitation3DStage: React.FC<Invitation3DStageProps> = ({
                       </p>
                       <p className="text-[9px] opacity-70">{surface.venueSample}</p>
                     </div>
-                    <div className="relative z-10 space-y-1 border-t border-black/10 pt-2 text-[9px]">
+                    <div className="relative z-10 space-y-1 border-t border-black/10 pt-2 text-[8.5px]">
                       {surface.insideSchedule.map((item) => (
-                        <div key={item.event} className="flex justify-between gap-2">
-                          <span className="font-medium opacity-80">{item.time}</span>
-                          <span className="truncate opacity-70">{item.event}</span>
+                        <div key={item.event} className="flex items-baseline justify-between gap-2 text-left">
+                          <span className="shrink-0 whitespace-nowrap font-medium opacity-80">{item.time}</span>
+                          <span className="text-right opacity-75">{item.event}</span>
                         </div>
                       ))}
                     </div>
@@ -392,7 +422,9 @@ export const Invitation3DStage: React.FC<Invitation3DStageProps> = ({
                 <div
                   className="preserve-3d absolute inset-y-0 left-0 w-1/2 origin-left transition-transform duration-700 ease-out"
                   style={{
-                    transform: isOpened ? 'translateZ(4px) rotateY(-138deg)' : 'translateZ(4px) rotateY(0deg)',
+                    transform: isOpened
+                      ? `translateZ(4px) rotateY(-${isMobileViewport ? 112 : 120}deg)`
+                      : 'translateZ(4px) rotateY(0deg)',
                   }}
                 >
                   <div
@@ -420,7 +452,9 @@ export const Invitation3DStage: React.FC<Invitation3DStageProps> = ({
                 <div
                   className="preserve-3d absolute inset-y-0 right-0 w-1/2 origin-right transition-transform duration-700 ease-out"
                   style={{
-                    transform: isOpened ? 'translateZ(4px) rotateY(138deg)' : 'translateZ(4px) rotateY(0deg)',
+                    transform: isOpened
+                      ? `translateZ(4px) rotateY(${isMobileViewport ? 112 : 120}deg)`
+                      : 'translateZ(4px) rotateY(0deg)',
                   }}
                 >
                   <div

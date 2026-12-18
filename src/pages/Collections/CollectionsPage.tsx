@@ -43,11 +43,7 @@ export const CollectionsPage: React.FC = () => {
       if (slug && d.collectionSlug !== slug) return false;
       if (styleTone !== 'All' && d.traditionalOrModern !== styleTone) return false;
       if (availability === 'Printed' && !d.productAvailability.includes('Printed')) return false;
-      if (
-        availability === 'Digital' &&
-        !d.productAvailability.includes('Digital') &&
-        d.digitalFormatsAvailable.length === 0
-      ) {
+      if (availability === 'Digital' && !d.productAvailability.includes('Digital')) {
         return false;
       }
       if (formatFilter !== 'All' && d.cardFormat !== formatFilter) return false;

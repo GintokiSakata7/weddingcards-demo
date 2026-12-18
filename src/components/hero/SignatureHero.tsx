@@ -142,7 +142,7 @@ export const SignatureHero: React.FC = () => {
         </div>
 
         {/* Center/Right: Interactive 3D Envelope & Invitation Suite Reveal */}
-        <div className="hero-envelope-stage order-1 lg:order-2 lg:col-span-7">
+        <div className="hero-envelope-stage order-1 pt-10 sm:pt-6 lg:order-2 lg:col-span-7 lg:pt-0">
           <div
             ref={suiteRef}
             className="perspective-1600 relative mx-auto flex h-[430px] w-full max-w-[620px] items-center justify-center sm:h-[520px]"
@@ -217,11 +217,13 @@ export const SignatureHero: React.FC = () => {
 
               {/* Emerging Main Gold-Foil Invitation Card */}
               <div
-                className="preserve-3d absolute inset-x-3 top-2 bottom-3 z-20 rounded-[2px] border border-[#D6B77B]/60 bg-[#FAF7F2] p-5 text-center shadow-2xl transition-all duration-1000 ease-out"
+                className={`preserve-3d absolute inset-x-3 top-4 bottom-4 z-20 rounded-[2px] border border-[#D6B77B]/60 bg-[#FAF7F2] p-4 text-center shadow-2xl transition-all duration-1000 ease-out sm:p-5 ${
+                  revealed ? 'opacity-100' : 'opacity-0'
+                }`}
                 style={{
                   transform: revealed
-                    ? 'translateY(-118px) translateZ(18px) rotateZ(-1.5deg)'
-                    : 'translateY(8px) translateZ(4px) rotateZ(0deg)',
+                    ? 'translateY(-92px) translateZ(18px) rotateZ(-1.5deg)'
+                    : 'translateY(12px) translateZ(4px) rotateZ(0deg)',
                 }}
               >
                 {/* Specular Gold Foil Gleam */}
@@ -230,7 +232,7 @@ export const SignatureHero: React.FC = () => {
                 </div>
 
                 {/* Inner Gold Frame */}
-                <div className="flex h-full flex-col items-center justify-between border border-[#B8924C]/45 p-3.5">
+                <div className="flex h-full flex-col items-center justify-between border border-[#B8924C]/45 p-3 sm:p-3.5">
                   <span className="text-[8px] font-semibold tracking-[0.24em] text-[#8B6832] uppercase">
                     THE ROYAL HERITAGE
                   </span>
@@ -257,7 +259,7 @@ export const SignatureHero: React.FC = () => {
 
               {/* Envelope Front Pocket (covers bottom of emerging card) */}
               <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[62%] rounded-b-[2px] border-t border-[#D6B77B]/40 bg-[#4E181D] shadow-inner"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[68%] rounded-b-[2px] border-t border-[#D6B77B]/40 bg-[#4E181D] shadow-inner"
                 style={{
                   transform: 'translateZ(26px)',
                   clipPath: 'polygon(0 0, 50% 24%, 100% 0, 100% 100%, 0 100%)',
@@ -266,10 +268,10 @@ export const SignatureHero: React.FC = () => {
 
               {/* Hinged Top Envelope Flap (3D rotateX open) */}
               <div
-                className="preserve-3d pointer-events-none absolute inset-x-0 top-0 z-40 h-[56%] origin-top transition-transform duration-900 ease-out"
+                className="preserve-3d pointer-events-none absolute inset-x-0 top-0 z-40 h-[44%] origin-top transition-transform duration-900 ease-out sm:h-[52%]"
                 style={{
                   transform: revealed
-                    ? 'translateZ(28px) rotateX(165deg)'
+                    ? 'translateZ(28px) rotateX(158deg)'
                     : 'translateZ(28px) rotateX(0deg)',
                 }}
               >
@@ -326,7 +328,7 @@ export const SignatureHero: React.FC = () => {
       </div>
 
       {/* Scroll Indicator */}
-      <div className="relative z-10 mx-auto mt-4 flex max-w-[1400px] items-center justify-between px-4 sm:px-6 lg:px-10">
+      <div className="relative z-10 mx-auto mt-6 flex w-full max-w-[1400px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-10">
         <a
           href="#brand-intro"
           className="inline-flex items-center gap-2 text-[10px] font-medium tracking-[0.22em] text-[#6B6258] uppercase transition hover:text-[#24201B]"

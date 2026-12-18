@@ -60,6 +60,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+section[id],
+footer[id] {
+  scroll-margin-top: 88px;
+}
+
 .font-editorial {
   font-family: "Cormorant Garamond", Georgia, serif;
 }

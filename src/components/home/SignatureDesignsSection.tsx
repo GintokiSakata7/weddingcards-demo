@@ -10,8 +10,7 @@ export const SignatureDesignsSection: React.FC = () => {
 
   const curated = INVITATION_DESIGNS.filter((d) => {
     if (filterMode === 'printed') return d.productAvailability.includes('Printed');
-    if (filterMode === 'digital')
-      return d.productAvailability.includes('Digital') || d.digitalFormatsAvailable.length > 0;
+    if (filterMode === 'digital') return d.productAvailability.includes('Digital');
     return d.featured;
   }).slice(0, 6);
 
