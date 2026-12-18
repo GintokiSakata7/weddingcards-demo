@@ -822,21 +822,6 @@ export const Invitation3DStage: React.FC<Invitation3DStageProps> = ({
           </div>
         </div>
       </div>
-
-      {/* Mobile / Accessibility Rotation Quick Scrub */}
-      <div className="mt-2.5 flex items-center justify-between gap-3 px-1 text-[11px] text-[#6B6258]">
-        <span className="tracking-[0.12em] uppercase">Angle Control</span>
-        <input
-          type="range"
-          min={-180}
-          max={180}
-          value={Math.round(((rotY + 180) % 360) - 180)}
-          onChange={(e) => setRotY(Number(e.target.value))}
-          aria-label="Rotate invitation angle"
-          className="h-1 flex-1 accent-[#B8924C]"
-        />
-        <span className="w-10 text-right font-mono text-[10px]">{Math.round(rotY)}°</span>
-      </div>
     </div>
   );
 };
