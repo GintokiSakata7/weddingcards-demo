@@ -110,3 +110,9 @@ export function buildWaMeUrl(message: string, customNumber?: string): string | n
   if (digits.length < 8) return null;
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
+
+export function buildWhatsappRedirectUrl(message: string, customNumber?: string): string {
+  const direct = buildWaMeUrl(message, customNumber);
+  if (direct) return direct;
+  return `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+}

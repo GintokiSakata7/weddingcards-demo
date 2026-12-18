@@ -18,6 +18,7 @@ import { useStore } from '../../context/StoreContext';
 import {
   buildInvitationWhatsappMessage,
   buildWaMeUrl,
+  buildWhatsappRedirectUrl,
   isWhatsappConfigured,
   resolveQuantitySummary,
 } from '../../services/whatsapp';
@@ -120,19 +121,6 @@ export const EnquiryPage: React.FC = () => {
         errs.push('Please enter your custom invitation quantity.');
       }
     }
-    if (targetStep === 3) {
-      if (!enquiryDraft.brideName.trim() || !enquiryDraft.groomName.trim()) {
-        errs.push('Please enter both Bride and Groom names.');
-      }
-    }
-    if (targetStep === 4) {
-      if (!enquiryDraft.customerName.trim()) {
-        errs.push('Please enter your name.');
-      }
-      if (!enquiryDraft.customerPhone.trim()) {
-        errs.push('Please enter your WhatsApp or contact phone number.');
-      }
-    }
     setErrors(errs);
     return errs.length === 0;
   };
@@ -140,7 +128,7 @@ export const EnquiryPage: React.FC = () => {
   const goNext = () => {
     if (!validateStep(step)) return;
     setStep((s) => Math.min(5, s + 1));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const handleCopyMessage = async () => {
@@ -154,20 +142,10 @@ export const EnquiryPage: React.FC = () => {
   };
 
   const handleSendWhatsapp = () => {
-    // Validate contact & couple names before saving/sending
-    const errs: string[] = [];
-    if (!enquiryDraft.brideName.trim() || !enquiryDraft.groomName.trim()) {
-      errs.push('Bride & Groom names are required in Step 3.');
-    }
-    if (!enquiryDraft.customerName.trim() || !enquiryDraft.customerPhone.trim()) {
-      errs.push('Your Name & Contact Number are required in Step 4.');
-    }
-    if (errs.length > 0) {
-      setErrors(errs);
-      return;
-    }
+    setErrors([]);
+    const configuredUrl = buildWaMeUrl(whatsappMessage);
+    const redirectUrl = buildWhatsappRedirectUrl(whatsappMessage);
 
-    const waUrl = buildWaMeUrl(whatsappMessage);
     recordDemoEnquiry({
       id: `DEMO-${Date.now().toString().slice(-6)}`,
       createdAt: new Date().toLocaleString(),
@@ -175,17 +153,22 @@ export const EnquiryPage: React.FC = () => {
       designName: selectedDesign.name,
       invitationType: enquiryDraft.productType,
       quantityDisplay: resolveQuantitySummary(enquiryDraft),
-      coupleNames: `${enquiryDraft.brideName} & ${enquiryDraft.groomName}`,
-      customerName: enquiryDraft.customerName,
-      whatsappUrlGenerated: Boolean(waUrl),
+      coupleNames:
+        enquiryDraft.brideName || enquiryDraft.groomName
+          ? `${enquiryDraft.brideName || 'Bride'} & ${enquiryDraft.groomName || 'Groom'}`
+          : 'Couple details to be shared',
+      customerName: enquiryDraft.customerName || 'Guest Enquiry',
+      whatsappUrlGenerated: Boolean(configuredUrl),
       messagePreview: whatsappMessage,
       isLocalDemoRecord: true,
     });
 
-    setSubmittedNotice({ configured: Boolean(waUrl), waUrl });
+    setSubmittedNotice({ configured: Boolean(configuredUrl), waUrl: redirectUrl });
 
-    if (waUrl) {
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    // Redirect to WhatsApp with the full pre-filled message
+    const opened = window.open(redirectUrl, '_blank', 'noopener,noreferrer');
+    if (!opened) {
+      window.location.href = redirectUrl;
     }
   };
 
@@ -796,7 +779,7 @@ export const EnquiryPage: React.FC = () => {
                     Studio WhatsApp Number Not Yet Configured (Demo Mode)
                   </p>
                   <p className="mt-1 leading-relaxed text-[#6B6258]">
-                    <code>WHATSAPP_NUMBER</code> in <code>src/config/brand.ts</code> is currently empty so no invalid WhatsApp redirect is launched. Clicking below saves a local demo enquiry record and lets you copy the formatted enquiry message immediately.
+                    <code>WHATSAPP_NUMBER</code> in <code>src/config/brand.ts</code> is currently empty. Clicking below saves a local demo enquiry record and opens WhatsApp with your complete pre-filled enquiry message ready to send (or copy the message directly).
                   </p>
                 </div>
               )}
@@ -809,7 +792,7 @@ export const EnquiryPage: React.FC = () => {
                   <p className="mt-1">
                     {submittedNotice.configured
                       ? 'WhatsApp was opened in a new tab with your pre-filled consultation brief.'
-                      : 'Saved locally in your browser demonstration history. Use “Copy Message” above to paste into WhatsApp manually, or add your business number to src/config/brand.ts.'}
+                      : 'WhatsApp was opened with your pre-filled enquiry message, and a local demo record was saved in your browser.'}
                   </p>
                 </div>
               )}
@@ -836,13 +819,14 @@ export const EnquiryPage: React.FC = () => {
           )}
 
           {/* Step Footer Navigation */}
-          <div className="mt-8 flex items-center justify-between border-t border-[#E4DACB] pt-5">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#E4DACB] pt-5">
             {step > 1 ? (
               <button
                 type="button"
                 onClick={() => {
                   setErrors([]);
                   setStep((s) => s - 1);
+                  window.scrollTo({ top: 0, behavior: 'auto' });
                 }}
                 className="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.15em] text-[#6B6258] uppercase hover:text-[#24201B]"
               >
@@ -854,14 +838,24 @@ export const EnquiryPage: React.FC = () => {
             )}
 
             {step < 5 && (
-              <button
-                type="button"
-                onClick={goNext}
-                className="inline-flex items-center gap-2 rounded-sm bg-[#24201B] px-6 py-3 text-xs font-medium tracking-[0.16em] text-[#FAF7F2] uppercase transition hover:bg-[#5A1E24]"
-              >
-                Continue
-                <ArrowRight className="h-3.5 w-3.5 text-[#D6B77B]" />
-              </button>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={goNext}
+                  className="inline-flex items-center gap-2 rounded-sm border border-[#24201B]/30 bg-[#FAF7F2] px-5 py-3 text-xs font-medium tracking-[0.15em] text-[#24201B] uppercase transition hover:border-[#24201B]"
+                >
+                  Next Step
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSendWhatsapp}
+                  className="inline-flex items-center gap-2 rounded-sm bg-[#24201B] px-6 py-3 text-xs font-medium tracking-[0.16em] text-[#FAF7F2] uppercase transition hover:bg-[#5A1E24]"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 text-[#D6B77B]" />
+                  Continue to WhatsApp
+                </button>
+              </div>
             )}
           </div>
         </div>
