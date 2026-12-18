@@ -7,7 +7,7 @@ import { EditorialReveal } from '../animations/Reveal';
 
 export const LookbookPreviewSection: React.FC = () => {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
-  const previewItems = LOOKBOOK_ITEMS.slice(0, 6);
+  const previewItems = LOOKBOOK_ITEMS.slice(0, 8);
 
   return (
     <section className="bg-[#FAF7F2] py-20 sm:py-28">
@@ -40,7 +40,9 @@ export const LookbookPreviewSection: React.FC = () => {
                   ? 'lg:col-span-7'
                   : idx === 2 || idx === 3
                     ? 'lg:col-span-3'
-                    : 'lg:col-span-6';
+                    : idx === 4 || idx === 5
+                      ? 'lg:col-span-6'
+                      : 'lg:col-span-6';
             const aspectClass =
               idx === 0
                 ? 'aspect-[4/5] lg:h-full'

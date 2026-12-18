@@ -173,6 +173,89 @@ export const CardMotifOverlay: React.FC<CardMotifOverlayProps> = ({
         </svg>
       );
 
+    case 'ganesha-idol':
+      return (
+        <svg
+          viewBox="0 0 320 440"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          style={{ opacity }}
+          fill="none"
+        >
+          {/* Traditional Double Gold Frame & Scalloped Arch */}
+          <rect x="14" y="14" width="292" height="412" stroke={color} strokeWidth="1.2" />
+          <rect x="22" y="22" width="276" height="396" stroke={color} strokeWidth="0.7" />
+          {/* Lotus Crown Halo */}
+          <circle cx="160" cy="64" r="28" stroke={color} strokeWidth="0.85" strokeDasharray="2.5 2.5" />
+          {/* Sacred Sri Ganesha Emblem (Crown, Ears, Trunk & Lotus Seat) */}
+          <path d="M150 48 L160 36 L170 48 Z" stroke={color} strokeWidth="1.15" />
+          <path d="M146 53 H174" stroke={color} strokeWidth="1" />
+          {/* Ears */}
+          <path d="M147 56 C135 52 132 68 144 72" stroke={color} strokeWidth="1.1" />
+          <path d="M173 56 C185 52 188 68 176 72" stroke={color} strokeWidth="1.1" />
+          {/* Head & Curved Trunk */}
+          <circle cx="160" cy="59" r="9.5" stroke={color} strokeWidth="1.15" />
+          <path d="M160 64 C160 74 152 79 149 74" stroke={color} strokeWidth="1.25" strokeLinecap="round" />
+          {/* Tilak */}
+          <path d="M160 52 V56" stroke={color} strokeWidth="1" strokeLinecap="round" />
+          {/* Lotus Pedestal */}
+          <path d="M138 84 Q160 94 182 84" stroke={color} strokeWidth="0.95" />
+          <path d="M145 84 Q160 76 175 84" stroke={color} strokeWidth="0.8" />
+          {/* Corner Diya / Paisley accents */}
+          <circle cx="34" cy="34" r="6" stroke={color} strokeWidth="0.85" />
+          <circle cx="286" cy="34" r="6" stroke={color} strokeWidth="0.85" />
+          <circle cx="34" cy="406" r="6" stroke={color} strokeWidth="0.85" />
+          <circle cx="286" cy="406" r="6" stroke={color} strokeWidth="0.85" />
+        </svg>
+      );
+
+    case 'radha-krishna':
+      return (
+        <svg
+          viewBox="0 0 320 440"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          style={{ opacity }}
+          fill="none"
+        >
+          <rect x="14" y="14" width="292" height="412" stroke={color} strokeWidth="1.2" />
+          <path
+            d="M34 408 V116 C34 74 96 42 160 30 C224 42 286 74 286 116 V408 Z"
+            stroke={color}
+            strokeWidth="1.05"
+          />
+          {/* Peacock Feather Crown & Bansuri Flute */}
+          <ellipse cx="160" cy="54" rx="10" ry="14" stroke={color} strokeWidth="1" />
+          <circle cx="160" cy="53" r="4" stroke={color} strokeWidth="0.9" />
+          {/* Twin Crown Halos representing Radha & Krishna */}
+          <circle cx="147" cy="74" r="11" stroke={color} strokeWidth="0.9" />
+          <circle cx="173" cy="74" r="11" stroke={color} strokeWidth="0.9" />
+          {/* Flute diagonal */}
+          <line x1="126" y1="88" x2="196" y2="78" stroke={color} strokeWidth="1.2" strokeLinecap="round" />
+          <path d="M104 98 H216" stroke={color} strokeWidth="0.65" strokeOpacity="0.65" />
+        </svg>
+      );
+
+    case 'balaji-gopuram':
+      return (
+        <svg
+          viewBox="0 0 320 440"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          style={{ opacity }}
+          fill="none"
+        >
+          <rect x="16" y="16" width="288" height="408" stroke={color} strokeWidth="1.1" />
+          <rect x="24" y="24" width="272" height="392" stroke={color} strokeWidth="0.65" />
+          {/* Gopuram Tiered Silhouette */}
+          <path d="M126 84 L138 50 H182 L194 84 Z" stroke={color} strokeWidth="1" />
+          <path d="M144 50 L160 32 L176 50" stroke={color} strokeWidth="1" />
+          {/* Sacred Thiruman Namam Emblem */}
+          <path d="M149 58 C149 74 171 74 171 58" stroke={color} strokeWidth="1.15" />
+          <line x1="160" y1="54" x2="160" y2="73" stroke={color} strokeWidth="1.2" />
+          {/* Flanking Shankha & Chakra Circles */}
+          <circle cx="110" cy="68" r="8" stroke={color} strokeWidth="0.9" />
+          <circle cx="210" cy="68" r="8" stroke={color} strokeWidth="0.9" />
+        </svg>
+      );
+
     case 'architectural-line':
     default:
       return (

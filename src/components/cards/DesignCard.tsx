@@ -39,6 +39,11 @@ export const DesignCard: React.FC<DesignCardProps> = ({ design }) => {
           <span className="rounded-full bg-[#24201B]/82 px-2.5 py-1 text-[9.5px] tracking-[0.13em] text-[#FAF7F2] uppercase backdrop-blur-sm">
             {design.productAvailability}
           </span>
+          {design.hasIndianIdol && design.idolMotifLabel && (
+            <span className="rounded-full border border-[#D6B77B]/60 bg-[#3D1216]/90 px-2.5 py-1 text-[9px] font-medium tracking-[0.12em] text-[#EFE3C8] uppercase backdrop-blur-sm">
+              {design.idolMotifLabel}
+            </span>
+          )}
         </div>
 
         {/* Save Button */}

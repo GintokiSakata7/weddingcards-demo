@@ -44,7 +44,10 @@ export type MotifStyle =
   | 'architectural-line'
   | 'cathedral-arch'
   | 'marigold-frame'
-  | 'monogram-seal';
+  | 'monogram-seal'
+  | 'ganesha-idol'
+  | 'radha-krishna'
+  | 'balaji-gopuram';
 
 export interface CardSurfaceSpec {
   paperHex: string;
@@ -100,6 +103,8 @@ export interface InvitationDesign {
   craftNote: string;
   pricingLabel: string;
   featured: boolean;
+  hasIndianIdol?: boolean;
+  idolMotifLabel?: string;
   surface: CardSurfaceSpec;
 }
 

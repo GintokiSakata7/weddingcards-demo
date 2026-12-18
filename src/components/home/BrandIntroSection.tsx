@@ -12,7 +12,7 @@ export const BrandIntroSection: React.FC = () => {
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Asymmetrical Layered Stationery Composition */}
-          <div className="relative lg:col-span-7">
+          <div className="relative sm:mb-14 lg:col-span-7 lg:mb-0">
             <EditorialReveal direction="clip">
               <div className="relative aspect-[16/11] w-full overflow-hidden rounded-sm border border-[#E4DACB] bg-[#F2ECE1] shadow-xl">
                 <img
@@ -24,29 +24,54 @@ export const BrandIntroSection: React.FC = () => {
               </div>
             </EditorialReveal>
 
-            {/* Overlapping Tactile Detail Frame */}
-            <EditorialReveal
-              direction="up"
-              delay={0.15}
-              className="mt-5 sm:absolute sm:-right-6 sm:-bottom-10 sm:mt-0 sm:w-64 lg:w-72"
-            >
-              <div className="overflow-hidden rounded-sm border border-[#D6B77B]/45 bg-[#FAF7F2] p-2 shadow-2xl">
-                <img
-                  src="/assets/paper-textures/cotton-deckle.webp"
-                  alt="Handmade 600 GSM cotton rag paper swatches and deckle edges"
-                  loading="lazy"
-                  className="aspect-[4/3] w-full object-cover"
-                />
-                <div className="px-2 py-2.5">
-                  <p className="text-[9.5px] font-semibold tracking-[0.18em] text-[#8B6832] uppercase">
-                    Mould-Made Cotton Rag
-                  </p>
-                  <p className="mt-0.5 text-[11px] text-[#6B6258]">
-                    450–700 GSM archival stock, hand-torn edges &amp; custom brass dies.
-                  </p>
+            {/* Overlapping Indian Idol Heritage Card + Cotton Paper Frame */}
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:mt-0 sm:grid-cols-2">
+              <EditorialReveal
+                direction="up"
+                delay={0.12}
+                className="sm:absolute sm:-bottom-12 sm:left-4 sm:w-64 lg:w-72"
+              >
+                <div className="overflow-hidden rounded-sm border border-[#D6B77B]/50 bg-[#FAF7F2] p-2 shadow-2xl">
+                  <img
+                    src="/assets/collections/traditional-radha-krishna.webp"
+                    alt="Traditional Indian Radha-Krishna gold foil wedding card"
+                    loading="lazy"
+                    className="aspect-[16/10] w-full object-cover"
+                  />
+                  <div className="px-2 py-2">
+                    <p className="text-[9.5px] font-semibold tracking-[0.18em] text-[#8B6832] uppercase">
+                      Sacred Indian Patrika
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-[#6B6258]">
+                      Radha-Krishna, Sri Ganesha &amp; Temple Idol foil editions.
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </EditorialReveal>
+              </EditorialReveal>
+
+              <EditorialReveal
+                direction="up"
+                delay={0.2}
+                className="sm:absolute sm:-right-6 sm:-bottom-10 sm:w-64 lg:w-72"
+              >
+                <div className="overflow-hidden rounded-sm border border-[#D6B77B]/45 bg-[#FAF7F2] p-2 shadow-2xl">
+                  <img
+                    src="/assets/collections/hindu-ganesha-ivory.webp"
+                    alt="Shri Ganesh ivory and crimson traditional Indian wedding patrika"
+                    loading="lazy"
+                    className="aspect-[16/10] w-full object-cover"
+                  />
+                  <div className="px-2 py-2">
+                    <p className="text-[9.5px] font-semibold tracking-[0.18em] text-[#8B6832] uppercase">
+                      Shri Ganesh Patrika
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-[#6B6258]">
+                      Ivory cotton, sacred idol medallions &amp; hand-stamped gold foil.
+                    </p>
+                  </div>
+                </div>
+              </EditorialReveal>
+            </div>
           </div>
 
           {/* Editorial Narrative */}

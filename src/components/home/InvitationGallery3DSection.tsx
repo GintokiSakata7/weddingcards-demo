@@ -6,7 +6,16 @@ import { InvitationShowcase } from '../cards/InvitationShowcase';
 import { useStore } from '../../context/StoreContext';
 import { EditorialReveal } from '../animations/Reveal';
 
-const FEATURED_3D_IDS = ['MV-001', 'MV-003', 'MV-010', 'MV-002', 'MV-009', 'MV-005'];
+const FEATURED_3D_IDS = [
+  'MV-021',
+  'MV-022',
+  'MV-023',
+  'MV-019',
+  'MV-020',
+  'MV-001',
+  'MV-003',
+  'MV-010',
+];
 
 export const InvitationGallery3DSection: React.FC = () => {
   const navigate = useNavigate();

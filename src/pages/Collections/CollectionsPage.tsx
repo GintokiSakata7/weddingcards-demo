@@ -19,6 +19,7 @@ export const CollectionsPage: React.FC = () => {
   const [formatFilter, setFormatFilter] = useState<string>('All');
   const [paletteFilter, setPaletteFilter] = useState<string>('All');
   const [featuredOnly, setFeaturedOnly] = useState<boolean>(false);
+  const [idolOnly, setIdolOnly] = useState<boolean>(false);
   const [require3D, setRequire3D] = useState<boolean>(false);
 
   useEffect(() => {
@@ -49,6 +50,7 @@ export const CollectionsPage: React.FC = () => {
       if (formatFilter !== 'All' && d.cardFormat !== formatFilter) return false;
       if (paletteFilter !== 'All' && d.paletteFilterTag !== paletteFilter) return false;
       if (featuredOnly && !d.featured) return false;
+      if (idolOnly && !d.hasIndianIdol) return false;
       if (require3D && !d.supports3D) return false;
       if (query.trim()) {
         const q = query.trim().toLowerCase();
@@ -71,6 +73,7 @@ export const CollectionsPage: React.FC = () => {
     setFormatFilter('All');
     setPaletteFilter('All');
     setFeaturedOnly(false);
+    setIdolOnly(false);
     setRequire3D(false);
     if (searchParams.has('availability')) {
       setSearchParams({});
@@ -231,6 +234,16 @@ export const CollectionsPage: React.FC = () => {
                 className="accent-[#5A1E24]"
               />
               Featured Designs Only
+            </label>
+
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#E4DACB] bg-[#FAF7F2] px-3.5 py-1.5 text-[11px] text-[#24201B]">
+              <input
+                type="checkbox"
+                checked={idolOnly}
+                onChange={(e) => setIdolOnly(e.target.checked)}
+                className="accent-[#5A1E24]"
+              />
+              Indian Idol Cards (Ganesh · Krishna)
             </label>
 
             <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#E4DACB] bg-[#FAF7F2] px-3.5 py-1.5 text-[11px] text-[#24201B]">
