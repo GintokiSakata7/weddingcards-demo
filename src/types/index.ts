@@ -34,7 +34,21 @@ export type CulturalCollectionSlug =
   | 'luxury-box'
   | 'contemporary-editorial'
   | 'destination-weddings'
-  | 'custom-creations';
+  | 'custom-creations'
+  | (string & {});
+
+export interface HeroContentConfig {
+  eyebrow: string;
+  heading: string;
+  subheading: string;
+  primaryCta: string;
+  secondaryCta: string;
+}
+
+export interface StudioFaqItem {
+  q: string;
+  a: string;
+}
 
 export type MotifStyle =
   | 'mughal-arch'

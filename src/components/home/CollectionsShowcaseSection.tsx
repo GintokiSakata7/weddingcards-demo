@@ -1,13 +1,16 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { COLLECTIONS } from '../../data/collections';
+import { useStore } from '../../context/StoreContext';
 import { EditorialReveal } from '../animations/Reveal';
 
 export const CollectionsShowcaseSection: React.FC = () => {
-  const featured = COLLECTIONS.slice(0, 4);
-  const regionalAndModern = COLLECTIONS.slice(4, 9);
-  const bespokeAndDest = COLLECTIONS.slice(9, 12);
+  const { collections } = useStore();
+  if (collections.length === 0) return null;
+
+  const featured = collections.slice(0, 4);
+  const regionalAndModern = collections.slice(4, 6);
+  const horizontalRest = collections.slice(6);
 
   return (
     <section id="collections" className="bg-[#F2ECE1] py-20 sm:py-28">
@@ -19,7 +22,7 @@ export const CollectionsShowcaseSection: React.FC = () => {
               DISCOVER OUR COLLECTIONS
             </p>
             <h2 className="mt-2 font-editorial text-4xl leading-tight font-light text-[#24201B] sm:text-5xl">
-              Twelve Curated Stationery Worlds.
+              {collections.length} Curated Stationery Worlds.
             </h2>
           </EditorialReveal>
           <div className="flex flex-col items-start gap-3 md:items-end">
@@ -170,7 +173,7 @@ export const CollectionsShowcaseSection: React.FC = () => {
             </span>
           </div>
           <div className="no-scrollbar flex gap-5 overflow-x-auto pb-3">
-            {[...regionalAndModern.slice(2), ...bespokeAndDest].map((col) => (
+            {horizontalRest.map((col) => (
               <Link
                 key={col.slug}
                 to={`/collections/${col.slug}`}

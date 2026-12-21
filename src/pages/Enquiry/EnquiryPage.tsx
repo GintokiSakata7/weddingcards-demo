@@ -11,9 +11,6 @@ import {
   MessageCircle,
   Sparkles,
 } from 'lucide-react';
-import { BRAND_CONFIG } from '../../config/brand';
-import { COLLECTIONS } from '../../data/collections';
-import { getDesignById, getDesignBySlug, INVITATION_DESIGNS } from '../../data/designs';
 import { useStore } from '../../context/StoreContext';
 import {
   buildInvitationWhatsappMessage,
@@ -51,6 +48,9 @@ const EVENT_CHIPS = [
 export const EnquiryPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const {
+    collections,
+    designs,
+    brandConfig,
     enquiryDraft,
     updateEnquiryDraft,
     selectDesignForEnquiry,
@@ -70,7 +70,7 @@ export const EnquiryPage: React.FC = () => {
     const slug = searchParams.get('design');
     const isCustom = searchParams.get('custom') === 'true';
     if (slug) {
-      const found = getDesignBySlug(slug);
+      const found = designs.find((d) => d.slug === slug);
       if (found) selectDesignForEnquiry(found);
     } else if (isCustom) {
       updateEnquiryDraft({
@@ -78,11 +78,11 @@ export const EnquiryPage: React.FC = () => {
         invitationFormat: 'Custom-designed invitations',
       });
     }
-  }, [searchParams]);
+  }, [searchParams, designs]);
 
   const selectedDesign = useMemo(
-    () => getDesignById(enquiryDraft.selectedDesignId) || INVITATION_DESIGNS[0],
-    [enquiryDraft.selectedDesignId]
+    () => designs.find((d) => d.id === enquiryDraft.selectedDesignId) || designs[0],
+    [designs, enquiryDraft.selectedDesignId]
   );
 
   const whatsappMessage = useMemo(
@@ -90,11 +90,12 @@ export const EnquiryPage: React.FC = () => {
       buildInvitationWhatsappMessage({
         draft: enquiryDraft,
         design: selectedDesign,
+        brandName: brandConfig.brandName,
       }),
-    [enquiryDraft, selectedDesign]
+    [enquiryDraft, selectedDesign, brandConfig.brandName]
   );
 
-  const waConfigured = isWhatsappConfigured();
+  const waConfigured = isWhatsappConfigured(brandConfig.whatsappNumber);
 
   const toggleFinish = (finish: string) => {
     const exists = enquiryDraft.finishes.includes(finish);
@@ -143,8 +144,8 @@ export const EnquiryPage: React.FC = () => {
 
   const handleSendWhatsapp = () => {
     setErrors([]);
-    const configuredUrl = buildWaMeUrl(whatsappMessage);
-    const redirectUrl = buildWhatsappRedirectUrl(whatsappMessage);
+    const configuredUrl = buildWaMeUrl(whatsappMessage, brandConfig.whatsappNumber);
+    const redirectUrl = buildWhatsappRedirectUrl(whatsappMessage, brandConfig.whatsappNumber);
 
     recordDemoEnquiry({
       id: `DEMO-${Date.now().toString().slice(-6)}`,
@@ -264,12 +265,12 @@ export const EnquiryPage: React.FC = () => {
                   <select
                     value={enquiryDraft.selectedDesignId}
                     onChange={(e) => {
-                      const d = getDesignById(e.target.value);
+                      const d = designs.find((item) => item.id === e.target.value);
                       if (d) selectDesignForEnquiry(d);
                     }}
                     className="w-full rounded-sm border border-[#E4DACB] bg-[#FAF7F2] px-3.5 py-3 text-xs text-[#24201B] focus:border-[#B8924C] focus:outline-none"
                   >
-                    {INVITATION_DESIGNS.map((d) => (
+                    {designs.map((d) => (
                       <option key={d.id} value={d.id}>
                         {d.id} — {d.name} ({d.cardFormat})
                       </option>
@@ -284,7 +285,7 @@ export const EnquiryPage: React.FC = () => {
                   <select
                     value={enquiryDraft.selectedCollectionSlug}
                     onChange={(e) => {
-                      const col = COLLECTIONS.find((c) => c.slug === e.target.value);
+                      const col = collections.find((c) => c.slug === e.target.value);
                       updateEnquiryDraft({
                         selectedCollectionSlug: e.target.value,
                         culturalStyle: col?.name || enquiryDraft.culturalStyle,
@@ -292,7 +293,7 @@ export const EnquiryPage: React.FC = () => {
                     }}
                     className="w-full rounded-sm border border-[#E4DACB] bg-[#FAF7F2] px-3.5 py-3 text-xs text-[#24201B] focus:border-[#B8924C] focus:outline-none"
                   >
-                    {COLLECTIONS.map((c) => (
+                    {collections.map((c) => (
                       <option key={c.slug} value={c.slug}>
                         {c.name}
                       </option>
@@ -677,7 +678,7 @@ export const EnquiryPage: React.FC = () => {
                     Step 5 · Review &amp; Send on WhatsApp
                   </h2>
                   <p className="mt-1 text-xs text-[#6B6258]">
-                    Review your invitation brief below before sending to {BRAND_CONFIG.brandName}.
+                    Review your invitation brief below before sending to {brandConfig.brandName}.
                   </p>
                 </div>
                 <button

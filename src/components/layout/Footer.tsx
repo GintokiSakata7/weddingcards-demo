@@ -1,10 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Mail, MapPin, MessageCircle } from 'lucide-react';
-import { BRAND_CONFIG } from '../../config/brand';
-import { COLLECTIONS } from '../../data/collections';
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Sliders } from 'lucide-react';
+import { useStore } from '../../context/StoreContext';
 
 export const Footer: React.FC = () => {
+  const { brandConfig, collections } = useStore();
   return (
     <footer
       id="footer-contact"
@@ -47,10 +47,10 @@ export const Footer: React.FC = () => {
           <div className="space-y-4 lg:col-span-4">
             <div>
               <p className="font-editorial text-2xl tracking-[0.2em] text-[#FAF7F2]">
-                {BRAND_CONFIG.logoText}
+                {brandConfig.logoText}
               </p>
               <p className="mt-1 text-[10px] tracking-[0.22em] text-[#D6B77B] uppercase">
-                {BRAND_CONFIG.tagline}
+                {brandConfig.tagline}
               </p>
             </div>
             <p className="max-w-sm text-xs leading-relaxed text-[#FAF7F2]/72">
@@ -59,11 +59,11 @@ export const Footer: React.FC = () => {
             <div className="space-y-2 pt-2 text-xs text-[#FAF7F2]/75">
               <p className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D6B77B]" />
-                <span>{BRAND_CONFIG.address}</span>
+                <span>{brandConfig.address}</span>
               </p>
               <p className="flex items-center gap-2">
                 <Mail className="h-3.5 w-3.5 shrink-0 text-[#D6B77B]" />
-                <span>{BRAND_CONFIG.email}</span>
+                <span>{brandConfig.email}</span>
               </p>
             </div>
           </div>
@@ -73,7 +73,7 @@ export const Footer: React.FC = () => {
               Signature Collections
             </h3>
             <ul className="mt-4 space-y-2 text-xs text-[#FAF7F2]/75">
-              {COLLECTIONS.slice(0, 6).map((c) => (
+              {collections.slice(0, 6).map((c) => (
                 <li key={c.slug}>
                   <Link
                     to={`/collections/${c.slug}`}
@@ -116,6 +116,15 @@ export const Footer: React.FC = () => {
                   Custom Design Commission
                 </Link>
               </li>
+              <li>
+                <Link
+                  to="/admin"
+                  className="inline-flex items-center gap-1.5 text-[#D6B77B] hover:text-[#EFE3C8]"
+                >
+                  <Sliders className="h-3 w-3" />
+                  Studio Admin CMS
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -124,20 +133,20 @@ export const Footer: React.FC = () => {
               Atelier Hours &amp; Social
             </h3>
             <p className="mt-4 text-xs leading-relaxed text-[#FAF7F2]/75">
-              {BRAND_CONFIG.atelierHours}
+              {brandConfig.atelierHours}
             </p>
             <div className="mt-5 flex flex-col gap-2 text-xs text-[#FAF7F2]/80">
               <a
-                href={BRAND_CONFIG.instagramUrl}
+                href={brandConfig.instagramUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 hover:text-[#D6B77B]"
               >
-                Instagram ({BRAND_CONFIG.instagramHandle})
+                Instagram ({brandConfig.instagramHandle})
                 <ArrowUpRight className="h-3 w-3" />
               </a>
               <a
-                href={BRAND_CONFIG.pinterestUrl}
+                href={brandConfig.pinterestUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 hover:text-[#D6B77B]"
@@ -151,9 +160,9 @@ export const Footer: React.FC = () => {
 
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#FAF7F2]/12 pt-6 text-[11px] text-[#FAF7F2]/55 sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} {BRAND_CONFIG.brandName}. Demonstration Wedding Stationery Showcase.
+            © {new Date().getFullYear()} {brandConfig.brandName}. Demonstration Wedding Stationery Showcase.
           </p>
-          <p>{BRAND_CONFIG.studioCredit} · Configurable Brand &amp; WhatsApp Atelier</p>
+          <p>{brandConfig.studioCredit} · Configurable Brand &amp; WhatsApp Atelier</p>
         </div>
       </div>
     </footer>

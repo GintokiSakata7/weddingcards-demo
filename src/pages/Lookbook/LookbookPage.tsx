@@ -1,23 +1,24 @@
 import React, { useMemo, useState } from 'react';
 import { Expand } from 'lucide-react';
-import { LOOKBOOK_ITEMS } from '../../data/gallery';
+import { useStore } from '../../context/StoreContext';
 import { LightboxModal } from '../../components/gallery/LightboxModal';
 
 export const LookbookPage: React.FC = () => {
+  const { lookbook } = useStore();
   const [category, setCategory] = useState('All');
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   const categories = useMemo(
-    () => ['All', ...Array.from(new Set(LOOKBOOK_ITEMS.map((item) => item.category)))],
-    []
+    () => ['All', ...Array.from(new Set(lookbook.map((item) => item.category)))],
+    [lookbook]
   );
 
   const filtered = useMemo(
     () =>
       category === 'All'
-        ? LOOKBOOK_ITEMS
-        : LOOKBOOK_ITEMS.filter((item) => item.category === category),
-    [category]
+        ? lookbook
+        : lookbook.filter((item) => item.category === category),
+    [category, lookbook]
   );
 
   return (

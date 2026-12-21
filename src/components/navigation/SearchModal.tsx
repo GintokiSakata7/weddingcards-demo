@@ -1,12 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
-import { INVITATION_DESIGNS } from '../../data/designs';
-import { COLLECTIONS } from '../../data/collections';
 import { useStore } from '../../context/StoreContext';
 
 export const SearchModal: React.FC = () => {
-  const { isSearchOpen, setSearchOpen } = useStore();
+  const { isSearchOpen, setSearchOpen, designs, collections } = useStore();
   const [query, setQuery] = useState('');
 
   useEffect(() => {
@@ -20,8 +18,8 @@ export const SearchModal: React.FC = () => {
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return INVITATION_DESIGNS.slice(0, 6);
-    return INVITATION_DESIGNS.filter(
+    if (!q) return designs.slice(0, 6);
+    return designs.filter(
       (d) =>
         d.name.toLowerCase().includes(q) ||
         d.id.toLowerCase().includes(q) ||
@@ -30,7 +28,7 @@ export const SearchModal: React.FC = () => {
         d.paletteFilterTag.toLowerCase().includes(q) ||
         d.availableFinishes.some((f) => f.toLowerCase().includes(q))
     );
-  }, [query]);
+  }, [query, designs]);
 
   if (!isSearchOpen) return null;
 
@@ -67,7 +65,7 @@ export const SearchModal: React.FC = () => {
         </div>
 
         <div className="mt-4 flex flex-wrap gap-1.5">
-          {COLLECTIONS.slice(0, 6).map((c) => (
+          {collections.slice(0, 6).map((c) => (
             <Link
               key={c.slug}
               to={`/collections/${c.slug}`}

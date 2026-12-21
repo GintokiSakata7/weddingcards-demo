@@ -11,7 +11,7 @@ import { BrandConfig } from '../types';
  *   is provided (international digits-only format, e.g. "9198XXXXXXXX").
  * - No real business phone numbers are invented here.
  */
-export const WHATSAPP_NUMBER = '';
+export const WHATSAPP_NUMBER = '919491554114';
 
 export const BRAND_CONFIG: BrandConfig = {
   brandName: 'Maison Véran',
@@ -20,7 +20,7 @@ export const BRAND_CONFIG: BrandConfig = {
   establishedNote: 'Bespoke Printed Suites · Tactile Boxes · 3D Digital Invitations',
   studioCredit: 'Crafted by Majin Studios',
   whatsappNumber: WHATSAPP_NUMBER,
-  contactPhoneDisplay: 'WhatsApp Studio Number Not Configured (Demo Mode)',
+  contactPhoneDisplay: '+91 94915 54114',
   email: 'atelier@maisonveran-stationery.example',
   address: 'Atelier Salon · Heritage Paper House, Hyderabad & Jaipur (Demo Address)',
   atelierHours: 'Tuesday – Sunday · 10:30 AM to 7:30 PM (By Appointment)',

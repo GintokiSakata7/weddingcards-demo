@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Minus, Plus } from 'lucide-react';
-import { STUDIO_FAQS } from '../../config/brand';
+import { useStore } from '../../context/StoreContext';
 import { EditorialReveal } from '../animations/Reveal';
 
 export const FaqSection: React.FC = () => {
+  const { faqs } = useStore();
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
@@ -21,7 +22,7 @@ export const FaqSection: React.FC = () => {
         </div>
 
         <div className="divide-y divide-[#E4DACB] border-y border-[#E4DACB]">
-          {STUDIO_FAQS.map((item, idx) => {
+          {faqs.map((item, idx) => {
             const open = openIdx === idx;
             return (
               <div key={item.q} className="py-5">

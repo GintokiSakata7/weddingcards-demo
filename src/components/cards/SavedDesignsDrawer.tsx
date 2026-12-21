@@ -2,7 +2,6 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Heart, MessageCircle, Trash2, X } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
-import { INVITATION_DESIGNS } from '../../data/designs';
 
 export const SavedDesignsDrawer: React.FC = () => {
   const navigate = useNavigate();
@@ -12,11 +11,12 @@ export const SavedDesignsDrawer: React.FC = () => {
     isSavedDrawerOpen,
     setSavedDrawerOpen,
     selectDesignForEnquiry,
+    designs,
   } = useStore();
 
   if (!isSavedDrawerOpen) return null;
 
-  const savedDesigns = INVITATION_DESIGNS.filter((d) => savedIds.includes(d.id));
+  const savedDesigns = designs.filter((d) => savedIds.includes(d.id));
 
   return (
     <div

@@ -2,15 +2,16 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { SUITE_PIECES } from '../../data/gallery';
-import { INVITATION_DESIGNS } from '../../data/designs';
+import { useStore } from '../../context/StoreContext';
 import { PresentationToggle } from '../cards/PresentationToggle';
 import { Invitation3DStage } from '../card-3d/Invitation3DStage';
 import { Invitation2DViewer } from '../card-2d/Invitation2DViewer';
 import { EditorialReveal } from '../animations/Reveal';
 
 export const SuitesSection: React.FC = () => {
+  const { designs } = useStore();
   const [viewMode, setViewMode] = useState<'3d' | '2d'>('3d');
-  const suiteDesign = INVITATION_DESIGNS[1]; // The Ivory Bloom multi-insert suite
+  const suiteDesign = designs.find((d) => d.id === 'MV-002') || designs[0];
 
   return (
     <section className="bg-[#F2ECE1] py-20 sm:py-28">

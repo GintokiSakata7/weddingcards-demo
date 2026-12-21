@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, ArrowRight, ChevronRight, RotateCcw, Sparkles } from 'lucide-react';
-import { HERO_CONTENT } from '../../config/brand';
+import { useStore } from '../../context/StoreContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,6 +16,7 @@ gsap.registerPlugin(ScrollTrigger);
 type HeroStage = 0 | 1 | 2;
 
 export const SignatureHero: React.FC = () => {
+  const { heroContent, collections, designs } = useStore();
   const heroRef = useRef<HTMLElement>(null);
   const desktopPatrikaRef = useRef<HTMLDivElement>(null);
   const mobileDeckRef = useRef<HTMLDivElement>(null);
@@ -148,15 +149,15 @@ export const SignatureHero: React.FC = () => {
         <div className="order-2 space-y-5 text-center lg:order-1 lg:col-span-5 lg:text-left">
           <div className="hero-wordmark inline-flex items-center gap-2.5 rounded-full border border-[#B8924C]/40 bg-[#FAF7F2]/90 px-4 py-1.5 text-[10px] font-semibold tracking-[0.22em] text-[#8B6832] uppercase shadow-xs">
             <Sparkles className="h-3 w-3 text-[#B8924C]" />
-            {HERO_CONTENT.eyebrow}
+            {heroContent.eyebrow}
           </div>
 
           <h1 className="hero-copy-block font-editorial text-4xl leading-[1.03] font-light tracking-[-0.01em] text-[#24201B] sm:text-6xl xl:text-[70px]">
-            {HERO_CONTENT.heading}
+            {heroContent.heading}
           </h1>
 
           <p className="hero-copy-block mx-auto max-w-md text-sm leading-relaxed text-[#6B6258] sm:text-base lg:mx-0">
-            {HERO_CONTENT.subheading}
+            {heroContent.subheading}
           </p>
 
           <div className="hero-copy-block flex flex-wrap items-center justify-center gap-3.5 pt-1 lg:justify-start">
@@ -164,7 +165,7 @@ export const SignatureHero: React.FC = () => {
               to="/collections"
               className="inline-flex items-center gap-2 rounded-sm bg-[#24201B] px-6 py-3.5 text-xs font-medium tracking-[0.16em] text-[#FAF7F2] uppercase shadow-lg transition hover:bg-[#5A1E24]"
             >
-              {HERO_CONTENT.primaryCta}
+              {heroContent.primaryCta}
               <ArrowRight className="h-3.5 w-3.5 text-[#D6B77B]" />
             </Link>
 
@@ -172,7 +173,7 @@ export const SignatureHero: React.FC = () => {
               to="/enquire"
               className="inline-flex items-center gap-2 rounded-sm border border-[#24201B]/30 bg-[#FAF7F2]/85 px-6 py-3.5 text-xs font-medium tracking-[0.16em] text-[#24201B] uppercase backdrop-blur-sm transition hover:border-[#B8924C]"
             >
-              {HERO_CONTENT.secondaryCta}
+              {heroContent.secondaryCta}
             </Link>
           </div>
 
@@ -598,7 +599,7 @@ export const SignatureHero: React.FC = () => {
           Scroll to Enter the Atelier
         </a>
         <span className="hidden text-[10px] tracking-[0.2em] text-[#6B6258] uppercase sm:inline">
-          12 Cultural Worlds · 23 Curated Editions
+          {collections.length} Cultural Worlds · {designs.length} Curated Editions
         </span>
       </div>
     </section>

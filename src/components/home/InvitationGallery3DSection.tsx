@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, MessageCircle, Sparkles } from 'lucide-react';
-import { INVITATION_DESIGNS } from '../../data/designs';
 import { InvitationShowcase } from '../cards/InvitationShowcase';
 import { useStore } from '../../context/StoreContext';
 import { EditorialReveal } from '../animations/Reveal';
@@ -19,8 +18,10 @@ const FEATURED_3D_IDS = [
 
 export const InvitationGallery3DSection: React.FC = () => {
   const navigate = useNavigate();
-  const { selectDesignForEnquiry } = useStore();
-  const showcaseDesigns = INVITATION_DESIGNS.filter((d) => FEATURED_3D_IDS.includes(d.id));
+  const { designs, selectDesignForEnquiry } = useStore();
+  const showcaseDesigns = designs.filter(
+    (d) => FEATURED_3D_IDS.includes(d.id) || d.supports3D
+  ).slice(0, 10);
   const [activeId, setActiveId] = useState<string>(showcaseDesigns[0]?.id || 'MV-001');
 
   const activeDesign =

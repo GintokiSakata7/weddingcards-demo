@@ -1,27 +1,28 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { INVITATION_DESIGNS } from '../../data/designs';
+import { useStore } from '../../context/StoreContext';
 import { DesignCard } from '../cards/DesignCard';
 import { EditorialReveal } from '../animations/Reveal';
 
 export const SignatureDesignsSection: React.FC = () => {
+  const { designs } = useStore();
   const [filterMode, setFilterMode] = useState<'all' | 'idols' | 'printed' | 'digital'>('all');
 
-  const curated = INVITATION_DESIGNS.filter((d) => {
+  const curated = designs.filter((d) => {
     if (filterMode === 'idols') return Boolean(d.hasIndianIdol);
     if (filterMode === 'printed') return d.productAvailability.includes('Printed');
     if (filterMode === 'digital') return d.productAvailability.includes('Digital');
     return d.featured;
   });
 
-  // On default Featured view, present a rich mix featuring standard Hindu God wedding cards
+  // On default Featured view, show newly added featured items first or standard curated mix
+  const preferredIds = ['MV-021', 'MV-020', 'MV-022', 'MV-023', 'MV-019', 'MV-003'];
   const visible =
     filterMode === 'all'
       ? [
-          ...curated.filter((d) =>
-            ['MV-021', 'MV-020', 'MV-022', 'MV-023', 'MV-019', 'MV-003'].includes(d.id)
-          ),
+          ...curated.filter((d) => !preferredIds.includes(d.id)),
+          ...curated.filter((d) => preferredIds.includes(d.id)),
         ].slice(0, 6)
       : curated.slice(0, 6);
 
@@ -74,7 +75,7 @@ export const SignatureDesignsSection: React.FC = () => {
             to="/collections"
             className="inline-flex items-center gap-2.5 rounded-sm border border-[#24201B] px-8 py-3.5 text-xs font-semibold tracking-[0.18em] text-[#24201B] uppercase transition hover:bg-[#24201B] hover:text-[#FAF7F2]"
           >
-            Browse All {INVITATION_DESIGNS.length} Designs in Catalogue
+            Browse All {designs.length} Designs in Catalogue
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

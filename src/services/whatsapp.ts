@@ -2,7 +2,11 @@ import { BRAND_CONFIG } from '../config/brand';
 import { EnquiryDraft, InvitationDesign } from '../types';
 
 export function sanitizeWhatsappNumber(raw: string): string {
-  return raw.replace(/[^\d]/g, '');
+  const digits = raw.replace(/[^\d]/g, '');
+  if (digits.length === 10 && /^[6-9]/.test(digits)) {
+    return `91${digits}`;
+  }
+  return digits;
 }
 
 export function isWhatsappConfigured(customNumber?: string): boolean {

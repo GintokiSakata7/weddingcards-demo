@@ -7,7 +7,6 @@ import {
   MessageCircle,
   Sparkles,
 } from 'lucide-react';
-import { getDesignBySlug, INVITATION_DESIGNS } from '../../data/designs';
 import { InvitationShowcase } from '../../components/cards/InvitationShowcase';
 import { DesignCard } from '../../components/cards/DesignCard';
 import { useStore } from '../../context/StoreContext';
@@ -15,9 +14,9 @@ import { useStore } from '../../context/StoreContext';
 export const DesignDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  const { isSaved, toggleSaved, selectDesignForEnquiry } = useStore();
+  const { designs, isSaved, toggleSaved, selectDesignForEnquiry } = useStore();
 
-  const design = getDesignBySlug(slug) || INVITATION_DESIGNS[0];
+  const design = designs.find((d) => d.slug === slug) || designs[0];
   const photos = [
     design.mainImage,
     design.frontArtworkImage,
@@ -27,11 +26,13 @@ export const DesignDetailPage: React.FC = () => {
 
   const [activePhoto, setActivePhoto] = useState(photos[0]);
 
-  const related = INVITATION_DESIGNS.filter(
-    (d) =>
-      d.id !== design.id &&
-      (d.collectionSlug === design.collectionSlug || d.designStyle === design.designStyle)
-  ).slice(0, 3);
+  const related = designs
+    .filter(
+      (d) =>
+        d.id !== design.id &&
+        (d.collectionSlug === design.collectionSlug || d.designStyle === design.designStyle)
+    )
+    .slice(0, 3);
 
   const saved = isSaved(design.id);
 

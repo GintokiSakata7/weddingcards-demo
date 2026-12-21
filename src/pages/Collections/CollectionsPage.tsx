@@ -1,14 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
-import { COLLECTIONS, getCollectionBySlug } from '../../data/collections';
-import { INVITATION_DESIGNS } from '../../data/designs';
+import { useStore } from '../../context/StoreContext';
 import { DesignCard } from '../../components/cards/DesignCard';
 
 export const CollectionsPage: React.FC = () => {
   const { slug } = useParams<{ slug?: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
-  const activeCollection = getCollectionBySlug(slug);
+  const { collections, designs } = useStore();
+  const activeCollection = slug ? collections.find((c) => c.slug === slug) : undefined;
 
   const [query, setQuery] = useState('');
   const [styleTone, setStyleTone] = useState<'All' | 'Traditional' | 'Modern'>('All');
@@ -30,17 +30,17 @@ export const CollectionsPage: React.FC = () => {
   }, [searchParams]);
 
   const formats = useMemo(
-    () => ['All', ...Array.from(new Set(INVITATION_DESIGNS.map((d) => d.cardFormat)))],
-    []
+    () => ['All', ...Array.from(new Set(designs.map((d) => d.cardFormat)))],
+    [designs]
   );
 
   const palettes = useMemo(
-    () => ['All', ...Array.from(new Set(INVITATION_DESIGNS.map((d) => d.paletteFilterTag)))],
-    []
+    () => ['All', ...Array.from(new Set(designs.map((d) => d.paletteFilterTag)))],
+    [designs]
   );
 
   const filtered = useMemo(() => {
-    return INVITATION_DESIGNS.filter((d) => {
+    return designs.filter((d) => {
       if (slug && d.collectionSlug !== slug) return false;
       if (styleTone !== 'All' && d.traditionalOrModern !== styleTone) return false;
       if (availability === 'Printed' && !d.productAvailability.includes('Printed')) return false;
@@ -64,7 +64,7 @@ export const CollectionsPage: React.FC = () => {
       }
       return true;
     });
-  }, [slug, styleTone, availability, formatFilter, paletteFilter, featuredOnly, require3D, query]);
+  }, [designs, slug, styleTone, availability, formatFilter, paletteFilter, featuredOnly, idolOnly, require3D, query]);
 
   const clearFilters = () => {
     setQuery('');
@@ -116,9 +116,9 @@ export const CollectionsPage: React.FC = () => {
                   : 'border-current/20 bg-white/80 text-[#24201B] hover:border-[#B8924C]'
               }`}
             >
-              All 12 Collections
+              All {collections.length} Collections
             </Link>
-            {COLLECTIONS.map((c) => {
+            {collections.map((c) => {
               const active = c.slug === slug;
               return (
                 <Link

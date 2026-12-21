@@ -9,14 +9,12 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { BRAND_CONFIG } from '../../config/brand';
-import { COLLECTIONS } from '../../data/collections';
 import { useStore } from '../../context/StoreContext';
 
 export const Navbar: React.FC = () => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { savedIds, setSearchOpen, setSavedDrawerOpen } = useStore();
+  const { savedIds, setSearchOpen, setSavedDrawerOpen, collections, brandConfig } = useStore();
   const [scrolled, setScrolled] = useState(false);
   const [collectionsOpen, setCollectionsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -68,7 +66,7 @@ export const Navbar: React.FC = () => {
 
             <Link to="/" className="group flex shrink-0 flex-col whitespace-nowrap">
               <span className="font-editorial text-[15px] font-medium tracking-[0.12em] text-[#24201B] sm:text-2xl sm:tracking-[0.22em]">
-                {BRAND_CONFIG.logoText}
+                {brandConfig.logoText}
               </span>
               <span className="hidden text-[8.5px] tracking-[0.26em] text-[#8B6832] uppercase sm:block">
                 Atelier de Papeterie
@@ -115,7 +113,7 @@ export const Navbar: React.FC = () => {
                   <div className="rounded-sm border border-[#E4DACB] bg-[#FAF7F2] p-6 shadow-2xl">
                     <div className="mb-4 flex items-center justify-between border-b border-[#E4DACB] pb-3">
                       <span className="text-[10px] font-semibold tracking-[0.2em] text-[#8B6832] uppercase">
-                        12 Curated Stationery Worlds
+                        {collections.length} Curated Stationery Worlds
                       </span>
                       <Link
                         to="/collections"
@@ -124,8 +122,8 @@ export const Navbar: React.FC = () => {
                         VIEW ALL DESIGNS
                       </Link>
                     </div>
-                    <div className="grid grid-cols-2 gap-x-6 gap-y-2.5">
-                      {COLLECTIONS.map((col) => (
+                    <div className="grid max-h-[60vh] grid-cols-2 gap-x-6 gap-y-2.5 overflow-y-auto">
+                      {collections.map((col) => (
                         <Link
                           key={col.slug}
                           to={`/collections/${col.slug}`}
@@ -248,7 +246,7 @@ export const Navbar: React.FC = () => {
           <div className="flex items-center justify-between border-b border-[#E4DACB] pb-4">
             <div>
               <p className="font-editorial text-2xl tracking-[0.2em] text-[#24201B]">
-                {BRAND_CONFIG.logoText}
+                {brandConfig.logoText}
               </p>
               <p className="text-[9px] tracking-[0.24em] text-[#8B6832] uppercase">
                 Luxury Wedding Stationery
@@ -309,7 +307,7 @@ export const Navbar: React.FC = () => {
               Browse by Cultural World
             </p>
             <div className="flex flex-wrap gap-2">
-              {COLLECTIONS.map((c) => (
+              {collections.map((c) => (
                 <Link
                   key={c.slug}
                   to={`/collections/${c.slug}`}

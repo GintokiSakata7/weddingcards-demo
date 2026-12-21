@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Expand } from 'lucide-react';
-import { LOOKBOOK_ITEMS } from '../../data/gallery';
+import { useStore } from '../../context/StoreContext';
 import { LightboxModal } from '../gallery/LightboxModal';
 import { EditorialReveal } from '../animations/Reveal';
 
 export const LookbookPreviewSection: React.FC = () => {
+  const { lookbook } = useStore();
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
-  const previewItems = LOOKBOOK_ITEMS.slice(0, 8);
+  const previewItems = lookbook.slice(0, 8);
 
   return (
     <section className="bg-[#FAF7F2] py-20 sm:py-28">
